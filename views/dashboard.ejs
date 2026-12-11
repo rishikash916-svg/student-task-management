@@ -1,0 +1,15 @@
+<h2>Dashboard</h2>
+<p>Hi <%= name %> | <a href="/tasks">My Tasks</a> | <a href="/logout">Logout</a></p>
+<p>Pending: <%= pending %></p>
+<p>In Progress: <%= inProgress %></p>
+<p>Completed: <%= completed %></p>
+<h3>Upcoming tasks</h3>
+<% if (upcoming.length === 0) { %>
+  <p>No upcoming tasks</p>
+<% } else { %>
+  <ul>
+  <% upcoming.forEach(t => { %>
+    <li><%= t.title %> - <%= t.dueDate.toDateString() %> (<%= t.priority %>)</li>
+  <% }) %>
+  </ul>
+<% } %>

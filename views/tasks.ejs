@@ -1,0 +1,48 @@
+<h2>My Tasks</h2>
+<p><a href="/dashboard">Dashboard</a> | <a href="/tasks/new">+ New task</a> | <a href="/logout">Logout</a></p>
+
+<form method="GET" action="/tasks">
+  <input name="search" placeholder="Search title" value="<%= query.search || '' %>">
+  <select name="status">
+    <option value="">All status</option>
+    <% ['Pending', 'In Progress', 'Completed'].forEach(s => { %>
+      <option <%= query.status === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select>
+  <select name="priority">
+    <option value="">All priority</option>
+    <% ['Low', 'Medium', 'High'].forEach(p => { %>
+      <option <%= query.priority === p ? 'selected' : '' %>><%= p %></option>
+    <% }) %>
+  </select>
+  <input name="category" placeholder="Category" value="<%= query.category || '' %>">
+  <button type="submit">Filter</button>
+</form>
+
+<table border="1" cellpadding="5">
+  <tr><th>Title</th><th>Description</th><th>Category</th><th>Due</th><th>Priority</th><th>Status</th><th>Actions</th></tr>
+  <% tasks.forEach(t => { %>
+  <tr>
+    <td><%= t.title %></td>
+    <td><%= t.description || '-' %></td>
+    <td><%= t.category || '-' %></td>
+    <td><%= t.dueDate ? t.dueDate.toDateString() : '-' %></td>
+    <td><%= t.priority %></td>
+    <td>
+      <form method="POST" action="/tasks/<%= t._id %>/status">
+        <select name="status" onchange="this.form.submit()">
+          <% ['Pending', 'In Progress', 'Completed'].forEach(s => { %>
+            <option <%= t.status === s ? 'selected' : '' %>><%= s %></option>
+          <% }) %>
+        </select>
+      </form>
+    </td>
+    <td>
+      <a href="/tasks/<%= t._id %>/edit">Edit</a>
+      <form method="POST" action="/tasks/<%= t._id %>/delete" style="display:inline">
+        <button type="submit">Delete</button>
+      </form>
+    </td>
+  </tr>
+  <% }) %>
+</table>

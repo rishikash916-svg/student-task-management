@@ -1,0 +1,19 @@
+<h2><%= task ? 'Edit task' : 'New task' %></h2>
+<form method="POST" action="<%= action %>">
+  <input name="title" placeholder="Title" required value="<%= task ? task.title : '' %>"><br><br>
+  <textarea name="description" placeholder="Description"><%= task ? (task.description || '') : '' %></textarea><br><br>
+  <input name="category" placeholder="Category" value="<%= task ? (task.category || '') : '' %>"><br><br>
+  <input type="date" name="dueDate" value="<%= task && task.dueDate ? task.dueDate.toISOString().slice(0, 10) : '' %>"><br><br>
+  <select name="priority">
+    <% ['Low', 'Medium', 'High'].forEach(p => { %>
+      <option <%= (task ? task.priority : 'Medium') === p ? 'selected' : '' %>><%= p %></option>
+    <% }) %>
+  </select>
+  <select name="status">
+    <% ['Pending', 'In Progress', 'Completed'].forEach(s => { %>
+      <option <%= (task ? task.status : 'Pending') === s ? 'selected' : '' %>><%= s %></option>
+    <% }) %>
+  </select><br><br>
+  <button type="submit">Save</button>
+</form>
+<p><a href="/tasks">Back to tasks</a></p>
