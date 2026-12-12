@@ -5,7 +5,7 @@ mongoose.connect(process.env.MONGO_URI)
   .catch(err => console.log(err));
 const express = require('express');
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 app.set('view engine', 'ejs');
 
 app.use(express.urlencoded({ extended: true }));
